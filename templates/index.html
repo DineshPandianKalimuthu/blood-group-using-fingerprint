@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Fingerprint Blood Group Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --bg-color-light: #ffffff;
+            --text-color-light: #000000;
+            --bg-color-dark: #121212;
+            --text-color-dark: #ffffff;
+        }
+
+        [data-theme="light"] {
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+        }
+
+        [data-theme="dark"] {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label, input {
+            margin-top: 1rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="file"] {
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        button {
+            margin-top: 1.5rem;
+            padding: 0.75rem;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .toggle-theme {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .result {
+            margin-top: 2rem;
+            background: rgba(0, 128, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute("data-theme");
+            html.setAttribute("data-theme", currentTheme === "light" ? "dark" : "light");
+        }
+    </script>
+</head>
+<body>
+
+    <button class="toggle-theme" onclick="toggleTheme()">Theme</button>
+
+    <div class="container">
+        <h2>Blood Group Detection Using Fingerprint</h2>
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <label for="name">Name:</label>
+            <input type="text" name="name" required>
+
+            <label for="age">Age:</label>
+            <input type="number" name="age" required>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" required>
+
+            <label for="phone">Phone:</label>
+            <input type="text" name="phone" required>
+
+            <label for="fingerprint">Upload Fingerprint:</label>
+            <input type="file" name="fingerprint" accept=".bmp,.png,.jpg,.jpeg" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h3>Blood Group Result: {{ result }}</h3>
+            <p><strong>Name:</strong> {{ name }}</p>
+            <p><strong>Age:</strong> {{ age }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Phone:</strong> {{ phone }}</p>
+
+            <form action="/download" method="post">
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="age" value="{{ age }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <input type="hidden" name="phone" value="{{ phone }}">
+                <input type="hidden" name="result" value="{{ result }}">
+                <button type="submit">Download Report</button>
+            </form>
+        </div>
+        {% elif error %}
+        <div class="result error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
